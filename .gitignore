@@ -1,0 +1,59 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# Tooling (CodeArts)
+.codeartsdoer/
+
+# Environment / secrets
+.env
+*.local
+local.properties
+
+# Android / Gradle
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.keystore
+!debug.keystore
+
+# C / C++
+obj/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+
+# Logs / temp
+*.log
+/tmp/
+
+# 运行产物与本地调试文本
+engine_test.txt
+engine_test_count.bin
+过长报错专用文本.txt
+长日志反馈文本.txt
+
+# 发布/草稿产物(本地维护)
+dist/
+README_github.md
+
+# 第三方压缩包(源码在 third_party/ 或可重新获取)
+tinycc-mob.zip

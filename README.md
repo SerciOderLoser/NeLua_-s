@@ -1,8 +1,8 @@
-# NeLua_-s
-这是一个用AI制作的项目
-This is a project made with AI.
+# NeLua_æs
 
-> 一个面向 Android 的实验性游戏引擎。制作者：AI。 · An experimental Android-first game engine. Made by AI.
+> 一个面向 Android、由 AI 深度参与开发的实验性游戏引擎。 · An experimental, AI-assisted game engine for Android.
+
+**仓库标识 / Repo ID:** `nelua-aes` ｜ **显示名 / Display name:** `NeLua_æs`
 
 [中文](#中文) · [English](#english)
 
@@ -12,44 +12,82 @@ This is a project made with AI.
 
 ### 这是什么
 
-NeLua_æs 是一个开源的游戏引擎项目，优先面向 Android。用 **Java** 编写 Android 宿主与桥接层，用 **C++（Android NDK）** 编写引擎核心，用 **Nelua** 编写脚本与工具链，集成 **raylib**（图形 / 输入）与 **tcc**（轻量 C 编译器）。
+NeLua_æs 是一个开源的游戏引擎项目，优先面向 Android。它计划用 **Java** 编写 Android 宿主与桥接层，用 **C++（Android NDK）** 编写高性能引擎核心，用 **Nelua** 编写脚本与工具链，并探索集成 **raylib**（图形 / 输入）、**tcc**（轻量 C 编译器）等组件。
 
-目前已在真机（鸿蒙 4 / ARM64）与模拟器（x86_64）上跑通全链路：Nelua 脚本 → C → 编译 → 引擎窗口、触摸、音频、中文/全角字体渲染。
+> ⚠️ 项目处于极早期阶段，很多规划尚未落地。请把它当作一个正在生长的想法，而不是成品。
 
-> 项目仍处于实验阶段。请把它当作一个正在生长的想法，而不是成品。
+### 关于「能不能直接拿走，做你自己的版本」
 
-### 先把话说透（这次更直白）
-
-- **制作者就是 AI。** 工程搭建、代码编写、构建、调试、排障，几乎全部由 AI（AtomCode 工作台 / GLM）完成。
-- **人类作者（Serci）做的事**：提需求、反馈运行情况、报告"哪里出异常了"。为什么能报告得准？因为异常文本是 AI 分析的，原因也是 AI 查的——Serci 本人读不懂这些代码，Java 和 C++ 都正在学。
-- **眼高手低，想做很多、能做的很少**——所以这个项目从头到尾就在等一个"我不乐意，我行我上"的人。
-
-### 「我不乐意，我行我上」
-
-**能直接拿走，做你自己的版本。这是这个项目存在的目的之一。**
+**能。这个项目就是给这种用法准备的。**
 
 你可以 fork、改名、删掉我们、闭源、商用、做成你自己的发行版——不用问，也不用署我们的名。我们**完全不要求**保留出处。
 
-唯一需要遵守的，是第三方依赖各自的许可证（见 `THIRD_PARTY_LICENSES.md`）。
+唯一需要遵守的，是第三方依赖各自的许可证（见 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)）。
 
-### 为什么是 Android
-
-因为 Android 最容易传播：一个 APK 发出去朋友就能装。作者靠手机上的各种编程软件结识了几位特别的朋友，也是靠这种"广度优先"——所以这个项目选择从最容易碰到人的那条路开始。
+一句话：**这是一个「我不乐意，我行我上」的项目。**
 
 ### 名字由来
 
 `NeLua_æs` = **NeLua**（Nelua 语言）+ **æ**（蹭一蹭朋友的「AE」）+ **s**（作者网名 **Serci**，也可指 **Studio**）。
 
+### 技术栈（规划中）
+
+| 层 | 语言 / 技术 | 说明 |
+| --- | --- | --- |
+| Android 宿主与桥接 | Java | 安卓应用层、JNI 胶水 |
+| 引擎核心 | C++ (Android NDK) | 高性能核心逻辑与渲染 |
+| 脚本 / 工具链 | Nelua | Lua 语法的系统级脚本 |
+| 图形 / 输入 | raylib | 计划采用的跨平台游戏库 |
+| 即时编译 | tcc (Tiny C Compiler) | 计划用于 Nelua 编译链 |
+
 ### 许可证
 
-- **本项目原创内容**：**CC0 1.0 Universal**（公有领域奉献）。见 `LICENSE`。
-- **第三方依赖**：保留各自原许可证，**不适用** CC0。清单见 `THIRD_PARTY_LICENSES.md`。
+- **本项目原创内容**（引擎代码、脚本、文档、示例、素材等）：**CC0 1.0 Universal**（公有领域奉献）。见 [`LICENSE`](LICENSE)。
+- **第三方依赖**：保留各自原许可证，**不适用** CC0。清单见 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)，详情见 [`docs/licensing.md`](docs/licensing.md)。
 
-### 接手指南
+### 目录结构
 
-- 桌面端命令行工具链为主力（JDK 17+、Android SDK/NDK、CMake、Ninja、Gradle），不需要 Android Studio 图形界面。
-- 本仓库（GitHub）主要是展示与分发；开发历史在 [GitCode 仓库](https://gitcode.com/gcw_EP9Z2T15/nelua-aes.git)。
-- 想接手就 fork 走，issue/PR 不保证响应，请以 fork 为准。
+```
+android/      Java 层（Android 宿主 / 桥接）
+engine/       C++ 核心（NDK 构建）
+scripts/      Nelua 脚本 / 工具链
+third_party/  第三方依赖（各自保留原协议）
+docs/         架构与协议文档
+```
+
+### 开发环境
+
+开发以**桌面端命令行工具链为主力**(无需 Android Studio 图形界面),移动端的
+[**CodeOnTheGo**](https://github.com/itsaky/AndroidIDE) 早期曾用于验证,目前已闲置;
+手机现在只负责安装 APK 做真机测试。
+
+**桌面端(Windows / Linux)**
+
+| 工具 | 用途 |
+| --- | --- |
+| Git | 版本管理、仓库同步 |
+| JDK 17+ | Java 编译与 Gradle 运行时 |
+| Android SDK（cmdline-tools） | `sdkmanager` 管理 SDK 组件与构建工具 |
+| Android NDK + CMake + Ninja | `engine/` C++ 核心的交叉编译 |
+| Gradle（项目自带 `gradlew`） | APK 构建与测试 |
+| adb（Platform-tools） | 向模拟器 / 真机安装 APK、抓 logcat |
+
+- 语言：Java（Android）、C++（NDK）、Nelua。
+- 部分开发借助 AI（目前来自 AtomGit 工作台 / AtomCode）完成：工程搭建、代码迁移、构建与验证脚本均可在终端由 AI 代为执行；最终的真机运行验证仍需人工安装 APK 确认。
+
+### 项目状态与一点点坦白
+
+这是一个 **AI 深度参与** 的项目，项目发起人（Serci）对相关技术的接触程度还不算高，很多东西是在边做边学。因此代码、文档和规划可能不完善、会反复调整。欢迎包容、指正与共建。
+
+### 参与
+
+欢迎 fork、提 issue、提 PR。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+
+### 致谢
+
+- 感谢朋友 **mjrrc** —— 名字里的 `æ` 来自其项目 **AE**。
+- 感谢 **GLM**(智谱)—— AI 深度参与开发,来自 AtomGit 工作台、CodingPlan 与智谱清言。
+- 感谢 Nelua、raylib、tcc 以及所有开源作者。
 
 ---
 
@@ -57,41 +95,59 @@ NeLua_æs 是一个开源的游戏引擎项目，优先面向 Android。用 **Ja
 
 ### What is this
 
-**NeLua_æs** is an experimental, Android-first game engine. Java for the Android host / bridge, C++ (NDK) for the engine core, Nelua for scripting, with raylib and tcc integrated. The full chain (Nelua script → C → build → engine window, touch, audio, CJK font rendering) runs on a real device (HarmonyOS 4 / ARM64) and on an x86_64 emulator.
+**NeLua_æs** is an open-source game engine project, Android-first. It plans to use **Java** for the Android host / bridge layer, **C++ (Android NDK)** for the high-performance core, **Nelua** for scripting and tooling, and to explore integrations such as **raylib** (graphics / input) and **tcc** (Tiny C Compiler).
 
-> Experimental. Treat it as an idea in progress, not a finished product.
+> ⚠️ Extremely early stage. Treat it as an idea in progress, not a finished product.
 
-### Full disclosure (even blunter this time)
+### Can you just take it and make your own version?
 
-- **The maker is AI.** Almost all engineering, code, builds, debugging and troubleshooting were done by AI (AtomCode workbench / GLM).
-- **What the human author (Serci) does**: make requests, report runtime behavior, say "something threw an error." Why are those reports any good? Because the AI analyzed the error text and found the cause — Serci honestly cannot read this code and is still learning Java and C++.
-- **Eyes high, hands low** — wants to build a lot, can do very little. Which is exactly why this project exists, waiting for someone who'll say "if you don't like it, do it yourself" — and actually do it.
+**Yes. This project is made for exactly that.**
 
-### Take it, it's yours
+Fork it, rename it, remove us, close the source, sell it, ship your own distro — no permission needed, and **no attribution required**. We ask for nothing in return.
 
-Fork, rename, remove us, close the source, sell it, ship your own distro — no permission needed, **no attribution required**. Only respect each third-party dependency's own license (`THIRD_PARTY_LICENSES.md`).
+The only thing you must respect is each third-party dependency's own license (see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)).
 
-### Why Android
+In one line: **this is an "if you don't like it, do it yourself" project.**
 
-Because Android is the easiest way to reach people: send an APK, a friend can install it. The author met a few special friends through the many programming apps on phones — this project starts from the path most likely to be seen.
+### Name
+
+`NeLua_æs` = **NeLua** (the Nelua language) + **æ** (a nod to a friend's "AE") + **s** (author **Serci**, also for **Studio**).
+
+### Tech stack (planned)
+
+| Layer | Language / Tech | Notes |
+| --- | --- | --- |
+| Android host & bridge | Java | App layer, JNI glue |
+| Engine core | C++ (Android NDK) | High-performance core & rendering |
+| Scripting / tooling | Nelua | Lua-syntax systems scripting |
+| Graphics / input | raylib | Planned cross-platform game library |
+| JIT compilation | tcc (Tiny C Compiler) | Planned for the Nelua toolchain |
 
 ### License
 
-- **Original content**: **CC0 1.0 Universal** (public domain dedication). See `LICENSE`.
-- **Third-party dependencies**: keep their own licenses, **not** covered by CC0. See `THIRD_PARTY_LICENSES.md`.
+- **Original content** of this project (engine code, scripts, docs, examples, assets): **CC0 1.0 Universal** (public domain dedication). See [`LICENSE`](LICENSE).
+- **Third-party dependencies**: keep their own licenses, **not** covered by CC0. See [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`docs/licensing.md`](docs/licensing.md).
 
-### How to take over
+### Repository layout
 
-- Desktop command-line toolchain (JDK 17+, Android SDK/NDK, CMake, Ninja, Gradle); no Android Studio GUI needed.
-- This GitHub repo is mainly for showcase & distribution; development history lives at the [GitCode repo](https://gitcode.com/gcw_EP9Z2T15/nelua-aes.git).
-- To take over, fork it. Issues/PRs may not get responses — forking is the way.
+```
+android/     Java layer (Android host / bridge)
+engine/      C++ core (NDK build)
+scripts/     Nelua scripts / toolchain
+third_party/ Third-party deps (each keeps its own license)
+docs/        Architecture & licensing docs
+```
 
----
+### Status & a bit of honesty
+
+This is an **AI-assisted** project. The maintainer (Serci) is still learning the stack, so code, docs and plans may be incomplete and will change. Patience, corrections and contributions are welcome.
+
+### Contributing
+
+Fork, open issues, send PRs. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### Acknowledgements
 
 - Thanks to my friend **mjrrc** — the `æ` in the name comes from their project **AE**.
-- Thanks to **GLM** (Zhipu AI) — deeply involved in development via the AtomGit workbench.
+- Thanks to **GLM** (Zhipu AI) — deeply involved in development via the AtomGit workbench, CodingPlan, and the Zhipu app.
 - Thanks to Nelua, raylib, tcc, and all open-source authors.
-  
-###

@@ -45,15 +45,21 @@ cmake-build-*/
 *.log
 /tmp/
 
-# 运行产物与本地调试文本
+# Runtime artifacts and local debugging files
 engine_test.txt
 engine_test_count.bin
 过长报错专用文本.txt
 长日志反馈文本.txt
+/sorry_file.txt
+/raylib/new2.txt
+/third_party/new.txt
+/third_party/raylib/new2.txt
+/third_party/raylib/examples/new2.txt
 
-# 发布/草稿产物(本地维护)
+# Local release/draft artifacts
 dist/
 README_github.md
 
-# 第三方压缩包(源码在 third_party/ 或可重新获取)
+# Third-party archives are intentionally NOT ignored globally:
+# keep required source distributions and review each archive before removing it.
 tinycc-mob.zip
